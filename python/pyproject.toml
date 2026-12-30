@@ -1,0 +1,56 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "sessionist"
+version = "0.1.0"
+description = "Seals the content of OpenTelemetry spans and log records to a public key before any exporter sees them."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Sessionist" }]
+keywords = ["opentelemetry", "tracing", "genai", "agents", "encryption", "hpke"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Topic :: Security :: Cryptography",
+  "Topic :: System :: Monitoring",
+  "Typing :: Typed",
+]
+dependencies = [
+  "cryptography>=47",
+  "opentelemetry-sdk>=1.40",
+]
+
+[project.optional-dependencies]
+test = [
+  "pytest>=8",
+  "opentelemetry-exporter-otlp-proto-common",
+]
+
+[project.urls]
+Homepage = "https://sessionist.ai"
+Repository = "https://github.com/sessionist/seal"
+Format = "https://github.com/sessionist/seal/blob/main/format/README.md"
+Changelog = "https://github.com/sessionist/seal/blob/main/python/CHANGELOG.md"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/sessionist"]
+
+[tool.hatch.build.targets.sdist]
+# The tests are not in the source distribution: they hold the test-only opener, and nothing
+# published under this name carries code that decrypts.
+include = ["src", "README.md", "CHANGELOG.md", "LICENSE", "pyproject.toml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["error::DeprecationWarning:sessionist"]

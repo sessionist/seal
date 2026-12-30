@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Ask a question or share an idea
+    url: https://github.com/sessionist/sessionist/discussions
+    about: In the Sessionist repository's discussions. Answers stay public for the next person.
+  - name: Send something you cannot post publicly
+    url: https://sessionist.ai/support
+    about: A span with private content in it, or anything else that should not be in a public issue.
+  - name: Report a security vulnerability
+    url: https://github.com/sessionist/seal/security/advisories/new
+    about: Privately, to the maintainer. Please do not open a public issue for it.

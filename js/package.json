@@ -1,0 +1,56 @@
+{
+  "name": "@sessionist/seal",
+  "version": "0.1.0",
+  "description": "Seals the content of OpenTelemetry spans and log records to a public key before any exporter sees them.",
+  "license": "MIT",
+  "author": "Sessionist",
+  "homepage": "https://sessionist.ai",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sessionist/seal.git",
+    "directory": "js"
+  },
+  "keywords": ["opentelemetry", "tracing", "genai", "agents", "encryption", "hpke"],
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": ["dist", "README.md", "CHANGELOG.md", "LICENSE"],
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "peerDependencies": {
+    "@opentelemetry/sdk-logs": ">=0.209.0",
+    "@opentelemetry/sdk-trace": ">=2.12.0",
+    "@opentelemetry/sdk-trace-base": ">=2.3.0"
+  },
+  "peerDependenciesMeta": {
+    "@opentelemetry/sdk-logs": { "optional": true },
+    "@opentelemetry/sdk-trace": { "optional": true },
+    "@opentelemetry/sdk-trace-base": { "optional": true }
+  },
+  "devDependencies": {
+    "@opentelemetry/api": "1.10.0",
+    "@opentelemetry/otlp-transformer": "0.303.0",
+    "@opentelemetry/sdk-logs": "3.2.0",
+    "@opentelemetry/sdk-trace": "3.2.0",
+    "@types/node": "^22.15.0",
+    "otel-logs-0.209": "npm:@opentelemetry/sdk-logs@0.209.0",
+    "otel-logs-0.223": "npm:@opentelemetry/sdk-logs@0.223.3",
+    "otel-trace-2.12": "npm:@opentelemetry/sdk-trace@2.12.2",
+    "otel-trace-2.3": "npm:@opentelemetry/sdk-trace-base@2.3.0",
+    "typescript": "^5.8.0",
+    "vitest": "^3.1.0"
+  }
+}

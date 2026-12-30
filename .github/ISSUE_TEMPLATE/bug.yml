@@ -1,0 +1,71 @@
+name: Report a problem
+description: Something a sealer did, or did not do, that looks wrong.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Issues are public.** A sealed span still shows its names, its timing and its readable attributes, so attach only what anyone may see, and never post a hashing secret (`sessionist_hs1_...`) that is in use. For anything you cannot post here, use the private route at https://sessionist.ai/support. A security problem is reported privately: https://github.com/sessionist/seal/security/advisories/new.
+
+        Code pull requests are not accepted, so a report with evidence is the most useful thing you can send.
+  - type: dropdown
+    id: package
+    attributes:
+      label: Which part?
+      options:
+        - Python sealer (sessionist)
+        - JavaScript sealer (@sessionist/seal)
+        - The format or the readable list
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened, and what did you expect?
+      description: One or two sentences each. If the sealer refused to start or logged a warning, paste the message.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Sealer version
+      description: From `pip show sessionist` or `npm ls @sessionist/seal`.
+      placeholder: "0.1.0"
+    validations:
+      required: true
+  - type: input
+    id: sdk
+    attributes:
+      label: OpenTelemetry SDK package and version
+      placeholder: "opentelemetry-sdk 1.46.2, or @opentelemetry/sdk-trace 3.2.0"
+    validations:
+      required: true
+  - type: input
+    id: runtime
+    attributes:
+      label: Runtime and platform
+      placeholder: "Python 3.13 on Linux, or Node 24.3 on macOS 15"
+    validations:
+      required: true
+  - type: input
+    id: instrumentation
+    attributes:
+      label: What emits the telemetry?
+      description: The agent framework or instrumentation library, and its version, if you know it.
+    validations:
+      required: false
+  - type: textarea
+    id: evidence
+    attributes:
+      label: The span or log record
+      description: |
+        As an exporter received it, in OTLP JSON if you can. A reproduction sealed with the test keys in `format/samples/test-keys.json` is the strongest evidence, because anyone can open it.
+    validations:
+      required: false
+  - type: checkboxes
+    id: public
+    attributes:
+      label: Before you submit
+      options:
+        - label: Nothing I attached contains content, a hashing secret or a private key that should stay private.
+          required: true
